@@ -1,0 +1,178 @@
+/* Lab 3 - shared styles for the three drill pages */
+:root {
+    --brand: #c2185b;
+    --ink: #1f2933;
+    --muted: #5f6b7a;
+    --line: #d9dee8;
+    --ok: #198754;
+    --bad: #c62828;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background-color: #f6f7fb;
+}
+
+/* Links between the three drills */
+.drill-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 12px;
+    background-color: var(--brand);
+}
+
+.drill-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.drill-nav a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+.card {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+/* Phones: keep a gap between the card and the screen edges */
+@media (max-width: 520px) {
+    .card {
+        margin: 20px 16px;
+        padding: 20px;
+    }
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+}
+
+.lead {
+    margin: 0 0 24px;
+    color: var(--muted);
+}
+
+label,
+.field-label {
+    display: block;
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--brand);
+}
+
+/* ---------- Drill 1: quantity stepper ---------- */
+.stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.stepper button {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+    border: none;
+    color: #ffffff;
+    background-color: var(--brand);
+    cursor: pointer;
+}
+
+.stepper button:disabled {
+    background-color: #c9cfdb;
+    cursor: not-allowed;
+}
+
+.stepper output {
+    min-width: 64px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.note {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Drill 2: live search ---------- */
+.result-count {
+    margin: 12px 0 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.product-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.product-list li {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.product-list mark {
+    background-color: #ffe08a;
+    padding: 0;
+}
+
+.empty {
+    color: var(--bad);
+}
+
+/* ---------- Drill 3: email check ---------- */
+input.valid {
+    border-color: var(--ok);
+}
+
+input.invalid {
+    border-color: var(--bad);
+}
+
+.feedback {
+    min-height: 1.5em;          /* keeps the page from jumping when the message appears */
+    margin: 8px 0 0;
+    font-weight: 600;
+}
+
+.feedback.valid {
+    color: var(--ok);
+}
+
+.feedback.invalid {
+    color: var(--bad);
+}

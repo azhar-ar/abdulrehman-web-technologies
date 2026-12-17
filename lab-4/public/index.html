@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products from my API | Lab 4</title>
+    <!-- No site icon: this empty one stops the browser asking for /favicon.ico (a 404 in the console) -->
+    <link rel="icon" href="data:,">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6fa;
+            color: #1f2933;
+        }
+        header {
+            background: #c2185b;
+            color: #ffffff;
+            padding: 16px 20px;
+        }
+        header h1 { margin: 0; font-size: 1.4rem; }
+        main { max-width: 720px; margin: 0 auto; padding: 20px; }
+        #status { color: #5f6b7a; }
+        #status.error { color: #b91c1c; font-weight: 600; }
+        .product-list { list-style: none; margin: 0; padding: 0; }
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #e3e6ee;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+        .product h2 { margin: 0 0 4px; font-size: 1rem; }
+        .category { font-size: 0.85rem; color: #5f6b7a; }
+        .price { font-weight: 700; color: #c2185b; white-space: nowrap; }
+        .stock { display: block; font-size: 0.8rem; text-align: right; color: #15803d; }
+        .stock.out { color: #b91c1c; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Closmo &middot; Products from my API</h1>
+    </header>
+
+    <main>
+        <!-- The list is empty in the HTML: the script below fills it with the products
+             it gets from GET /api/products. -->
+        <p id="status" role="status">Loading products&hellip;</p>
+        <ul class="product-list" id="product-list"></ul>
+    </main>
+
+    <script>
+        const list = document.getElementById("product-list");
+        const statusText = document.getElementById("status");
+
+        // 2890 -> "Rs. 2,890"
+        function formatPrice(amount) {
+            return "Rs. " + amount.toLocaleString("en-US");
+        }
+
+        // The HTML for one product, built with a template literal
+        function productHTML(product) {
+            return `
+                <li class="product">
+                    <div>
+                        <h2>${product.name}</h2>
+                        <span class="category">${product.category}</span>
+                    </div>
+                    <div>
+                        <span class="price">${formatPrice(product.price)}</span>
+                        <span class="stock ${product.inStock ? "" : "out"}">${product.inStock ? "In stock" : "Out of stock"}</span>
+                    </div>
+                </li>`;
+        }
+
+        async function loadProducts() {
+            try {
+                // Same server, so a relative URL is enough: http://localhost:3000/api/products
+                const response = await fetch("/api/products");
+                if (!response.ok) {
+                    throw new Error(`the server answered with status ${response.status}`);
+                }
+                const products = await response.json(); // JSON text -> array of objects
+
+                // map: one <li> per product, joined into one string
+                list.innerHTML = products.map(productHTML).join("");
+                statusText.textContent =
+                    `${products.length} products loaded from GET /api/products (status ${response.status} ${response.statusText})`;
+            } catch (error) {
+                // fetch() throws if the server can't be reached at all
+                statusText.textContent = `The products could not be loaded: ${error.message}. Is the server running (npm start)?`;
+                statusText.classList.add("error");
+            }
+        }
+
+        loadProducts();
+    </script>
+</body>
+</html>

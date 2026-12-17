@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Stepper | Lab 3</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="drill-nav" aria-label="Lab 3 drills">
+        <a href="stepper.html" aria-current="page">1. Quantity stepper</a>
+        <a href="search.html">2. Live search</a>
+        <a href="email.html">3. Email check</a>
+    </nav>
+
+    <main class="card">
+        <h1>Quantity stepper</h1>
+        <p class="lead">Press + or &minus; to change the quantity. It never goes below 1.</p>
+
+        <p class="field-label" id="qty-label">Quantity</p>
+        <div class="stepper" role="group" aria-labelledby="qty-label">
+            <button type="button" id="decrease" aria-label="Decrease quantity">&minus;</button>
+            <!-- output = a value calculated by the page; aria-live reads changes aloud to screen readers -->
+            <output id="quantity" aria-live="polite">1</output>
+            <button type="button" id="increase" aria-label="Increase quantity">+</button>
+        </div>
+        <p class="note" id="stepper-note">The &minus; button is disabled at 1.</p>
+    </main>
+
+    <script src="js/stepper.js"></script>
+</body>
+</html>

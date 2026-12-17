@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes phones use their real width, so the Bootstrap breakpoints work -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to your Closmo account.">
+    <title>Log in | Closmo</title>
+    <!-- No site icon: this empty one stops the browser asking for /favicon.ico (a 404 in the console) -->
+    <link rel="icon" href="data:,">
+
+    <!-- Bootstrap 5.3.3 CSS only (grid, navbar, cards, form styles). Bootstrap's own JS is not
+         needed: every interactive part of this site is my own JavaScript in js/. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <!-- Bootstrap Icons (an icon font) for the cart, search and other small icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- My stylesheet loads last, so it wins any tie with Bootstrap -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ================= SHARED HEADER (identical on every page) ================= -->
+    <header>
+        <p class="topbar small text-center mb-0 py-1">Free delivery across Pakistan on orders over Rs. 2,000</p>
+
+        <div class="brand-bar">
+            <div class="container py-3">
+                <!-- Bootstrap grid, 12 columns per row:
+                     phone:          logo 6 + account/cart 6 on row 1, search 12 on row 2
+                     tablet/desktop: logo 3 + search 6 + account/cart 3 = 12 on one row
+                     order-md-last moves the account/cart column to the end from 768px up. -->
+                <div class="row align-items-center g-2">
+                    <div class="col-6 col-md-3">
+                        <a class="site-logo" href="index.html">
+                            <i class="bi bi-bag-heart-fill" aria-hidden="true"></i> Closmo
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-3 order-md-last">
+                        <div class="header-actions">
+                            <!-- js/api.js fills this: "Login" for visitors, or the user's name
+                                 (a link to My Orders) and a Logout button when logged in. -->
+                            <span class="d-inline-flex align-items-center gap-3" id="account-links"></span>
+                            <!-- The badge shows the number of items in the cart. js/cart.js updates it
+                                 on every page whenever the cart changes. -->
+                            <a class="cart-link" href="cart.html" aria-label="Cart, 0 items">
+                                <i class="bi bi-cart3" aria-hidden="true"></i> Cart
+                                <span class="badge bg-warning text-dark" id="cart-count">0</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <!-- GET, because searching only reads data: the query goes in the URL (?q=...).
+                             js/home.js reads it and filters the products. -->
+                        <form action="index.html" method="get" role="search">
+                            <div class="input-group">
+                                <input class="form-control" type="search" name="q" id="search-input" placeholder="Search in Closmo" aria-label="Search products">
+                                <button class="btn btn-search" type="submit">
+                                    <i class="bi bi-search" aria-hidden="true"></i><span class="visually-hidden">Search</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap navbar. navbar-expand = always horizontal, never collapses, so no hamburger
+             and no Bootstrap JS. On phones the link row scrolls sideways instead. -->
+        <nav class="navbar navbar-expand bg-white border-bottom py-0" aria-label="Main navigation">
+            <div class="container">
+                <ul class="navbar-nav category-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html" data-category="">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html?category=Electronics" data-category="Electronics">Electronics</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html?category=Fashion" data-category="Fashion">Fashion</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html?category=Home+and+Kitchen" data-category="Home and Kitchen">Home and Kitchen</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html?category=Deals" data-category="Deals">Deals</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#site-footer">Help</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Log in</li>
+            </ol>
+        </nav>
+
+        <!-- A centred box: full width on phones, narrower from 576px up -->
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+                <section class="auth-box">
+                    <h1 class="product-title mb-1">Log in</h1>
+                    <p class="text-muted small mb-4">Log in to place orders and see your order history.</p>
+
+                    <div class="alert alert-info small" id="already-in" hidden></div>
+                    <!-- Errors from the server (e.g. "Wrong email or password.") are shown here by js/auth-page.js -->
+                    <div class="alert alert-danger" id="form-message" role="alert" hidden></div>
+
+                    <!-- novalidate: js/auth-page.js checks the fields and shows its own messages.
+                         data-mode tells the script which API route to call. -->
+                    <form id="auth-form" data-mode="login" novalidate>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" autocomplete="email" placeholder="e.g. ali@example.com">
+                            <div class="invalid-feedback" id="email-error"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" autocomplete="current-password">
+                            <div class="invalid-feedback" id="password-error"></div>
+                        </div>
+                        <button type="submit" class="btn btn-brand btn-lg w-100 mt-2">Log in</button>
+                    </form>
+
+                    <p class="small text-center mt-3 mb-0">New to Closmo? <a href="register.html" id="switch-link">Create an account</a></p>
+                </section>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= SHARED FOOTER (identical on every page) ================= -->
+    <footer class="site-footer mt-5" id="site-footer">
+        <div class="container py-5">
+            <!-- 12-column grid: phone = About and Contact full width, the two link lists side by
+                 side (6 + 6); desktop = 4 + 2 + 3 + 3 = 12 on one row. -->
+            <div class="row g-4">
+                <section class="col-12 col-md-4">
+                    <h2 class="footer-heading">Closmo</h2>
+                    <p class="small mb-3">Clothing, electronics and home goods from trusted sellers, delivered to your door anywhere in Pakistan.</p>
+                    <a class="social-link" href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                    <a class="social-link" href="https://www.instagram.com/" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                </section>
+
+                <nav class="col-6 col-md-2" aria-label="Shop links">
+                    <h2 class="footer-heading">Shop</h2>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html?category=Electronics">Electronics</a></li>
+                        <li><a href="index.html?category=Fashion">Fashion</a></li>
+                        <li><a href="index.html?category=Home+and+Kitchen">Home and Kitchen</a></li>
+                        <li><a href="index.html?category=Deals">Deals</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="col-6 col-md-3" aria-label="Customer care links">
+                    <h2 class="footer-heading">Customer Care</h2>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">How to Buy</a></li>
+                        <li><a href="#">Returns and Refunds</a></li>
+                        <li><a href="#">Track Your Order</a></li>
+                    </ul>
+                </nav>
+
+                <section class="col-12 col-md-3">
+                    <h2 class="footer-heading">Contact Us</h2>
+                    <address class="small mb-0">
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i> Gulberg III, Lahore<br>
+                        <i class="bi bi-telephone" aria-hidden="true"></i> <a href="tel:+924200000000">042-0000-0000</a><br>
+                        <i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:support@closmo.example">support@closmo.example</a>
+                    </address>
+                </section>
+            </div>
+        </div>
+        <p class="footer-bottom small text-center mb-0 py-3">&copy; 2026 Closmo. A student project for CSC336 Web Technologies.</p>
+    </footer>
+
+    <!-- defer: the scripts run in this order after the HTML has been read -->
+    <script src="js/api.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/auth-page.js" defer></script>
+</body>
+</html>

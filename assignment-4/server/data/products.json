@@ -1,0 +1,401 @@
+[
+  {
+    "name": "Embroidered Lawn Kurta",
+    "category": "Fashion",
+    "brand": "Closmo Studio",
+    "price": 2890,
+    "oldPrice": 3600,
+    "image": "images/kurta.svg",
+    "alt": "Purple cotton kurta",
+    "inStock": true,
+    "description": "A soft lawn-cotton kurta with fine thread embroidery on the neckline and sleeves. Light and breathable for everyday summer wear.",
+    "features": [
+      "100% lawn cotton",
+      "Embroidered neckline and cuffs",
+      "Regular fit, machine washable"
+    ],
+    "specs": [
+      {
+        "label": "Fabric",
+        "value": "Lawn cotton"
+      },
+      {
+        "label": "Sizes",
+        "value": "S, M, L, XL"
+      },
+      {
+        "label": "Colour",
+        "value": "Purple"
+      },
+      {
+        "label": "Care",
+        "value": "Machine wash cold"
+      }
+    ]
+  },
+  {
+    "name": "Wireless Earbuds",
+    "category": "Electronics",
+    "brand": "Closmo Audio",
+    "price": 3499,
+    "image": "images/earbuds.svg",
+    "alt": "White wireless earbuds in a charging case",
+    "inStock": true,
+    "description": "Compact true-wireless earbuds with clear sound, touch controls and a pocket-sized charging case.",
+    "features": [
+      "Bluetooth 5.3 with quick pairing",
+      "Up to 24 hours with the case",
+      "Touch controls and a built-in mic"
+    ],
+    "specs": [
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.3"
+      },
+      {
+        "label": "Battery life",
+        "value": "6 hours (24 hours with the case)"
+      },
+      {
+        "label": "Charging",
+        "value": "USB-C"
+      },
+      {
+        "label": "Water resistance",
+        "value": "IPX4"
+      }
+    ],
+    "warranty": "6-month brand warranty"
+  },
+  {
+    "name": "Classic Smartwatch",
+    "category": "Electronics",
+    "brand": "Closmo Basics",
+    "price": 7999,
+    "oldPrice": 9999,
+    "image": "images/smartwatch.svg",
+    "alt": "Black smartwatch with a blue screen showing the time 10:09",
+    "inStock": true,
+    "description": "A lightweight everyday smartwatch with a bright 1.4-inch screen, all-day heart-rate tracking and up to seven days of battery life. It shows calls and message alerts from your phone and counts your steps automatically.",
+    "features": [
+      "1.4-inch colour display, readable in sunlight",
+      "Heart-rate, blood-oxygen and step tracking",
+      "Water resistant for rain, handwashing and workouts",
+      "Works with Android and iPhone"
+    ],
+    "specs": [
+      {
+        "label": "Display",
+        "value": "1.4-inch colour touchscreen"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 7 days"
+      },
+      {
+        "label": "Sensors",
+        "value": "Heart rate, blood oxygen, accelerometer"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.3"
+      },
+      {
+        "label": "Compatibility",
+        "value": "Android and iOS"
+      },
+      {
+        "label": "Strap",
+        "value": "Silicone, 22 mm"
+      },
+      {
+        "label": "Warranty",
+        "value": "1 year"
+      }
+    ],
+    "warranty": "1-year brand warranty"
+  },
+  {
+    "name": "Running Shoes",
+    "category": "Fashion",
+    "brand": "Closmo Sport",
+    "price": 5600,
+    "image": "images/shoes.svg",
+    "alt": "Orange running shoe",
+    "inStock": true,
+    "description": "Lightweight running shoes with a cushioned sole and a breathable mesh upper, for daily runs and gym sessions.",
+    "features": [
+      "Breathable mesh upper",
+      "Cushioned rubber sole with good grip",
+      "About 280 g per shoe"
+    ],
+    "specs": [
+      {
+        "label": "Upper",
+        "value": "Mesh"
+      },
+      {
+        "label": "Sole",
+        "value": "Rubber"
+      },
+      {
+        "label": "Sizes",
+        "value": "39 to 45"
+      },
+      {
+        "label": "Colour",
+        "value": "Orange"
+      }
+    ]
+  },
+  {
+    "name": "Everyday Backpack",
+    "category": "Fashion",
+    "brand": "Closmo Basics",
+    "price": 4250,
+    "oldPrice": 4999,
+    "image": "images/backpack.svg",
+    "alt": "Grey backpack with a front pocket",
+    "inStock": true,
+    "description": "A roomy everyday backpack with a padded laptop sleeve and a quick-access front pocket.",
+    "features": [
+      "Fits laptops up to 15.6 inches",
+      "Water-resistant fabric",
+      "Padded shoulder straps"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "25 litres"
+      },
+      {
+        "label": "Material",
+        "value": "Polyester"
+      },
+      {
+        "label": "Laptop sleeve",
+        "value": "Up to 15.6 inches"
+      },
+      {
+        "label": "Colour",
+        "value": "Grey"
+      }
+    ]
+  },
+  {
+    "name": "Polarized Sunglasses",
+    "category": "Fashion",
+    "brand": "Closmo Studio",
+    "price": 1799,
+    "image": "images/sunglasses.svg",
+    "alt": "Black sunglasses",
+    "inStock": true,
+    "description": "Classic black sunglasses with polarized lenses that cut glare on sunny days and while driving.",
+    "features": [
+      "Polarized lenses reduce glare",
+      "UV400 protection",
+      "Comes with a hard case"
+    ],
+    "specs": [
+      {
+        "label": "Lenses",
+        "value": "Polarized, UV400"
+      },
+      {
+        "label": "Frame",
+        "value": "Plastic"
+      },
+      {
+        "label": "Colour",
+        "value": "Black"
+      }
+    ]
+  },
+  {
+    "name": "Study Desk Lamp",
+    "category": "Home and Kitchen",
+    "brand": "Closmo Home",
+    "price": 2150,
+    "image": "images/lamp.svg",
+    "alt": "Yellow desk lamp",
+    "inStock": true,
+    "description": "An adjustable LED desk lamp with three brightness levels, made for long study sessions.",
+    "features": [
+      "3 brightness levels",
+      "Adjustable arm and head",
+      "Energy-saving LED"
+    ],
+    "specs": [
+      {
+        "label": "Light",
+        "value": "LED, 7 W"
+      },
+      {
+        "label": "Power",
+        "value": "USB-C"
+      },
+      {
+        "label": "Colour",
+        "value": "Yellow"
+      }
+    ],
+    "warranty": "6-month brand warranty"
+  },
+  {
+    "name": "Power Bank 20000 mAh",
+    "category": "Electronics",
+    "brand": "Closmo Power",
+    "price": 4999,
+    "oldPrice": 5999,
+    "image": "images/powerbank.svg",
+    "alt": "Black 20000 mAh power bank",
+    "inStock": true,
+    "description": "A high-capacity power bank that charges a phone about four times, with fast charging over USB-C.",
+    "features": [
+      "20000 mAh capacity",
+      "Two outputs: USB-C and USB-A",
+      "Fast charging up to 22.5 W"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "20000 mAh"
+      },
+      {
+        "label": "Ports",
+        "value": "USB-C, USB-A"
+      },
+      {
+        "label": "Output",
+        "value": "Up to 22.5 W"
+      },
+      {
+        "label": "Weight",
+        "value": "About 400 g"
+      }
+    ],
+    "warranty": "1-year brand warranty"
+  },
+  {
+    "name": "Ceramic Mug 350 ml",
+    "category": "Home and Kitchen",
+    "brand": "Closmo Home",
+    "price": 899,
+    "image": "images/mug.svg",
+    "alt": "Green ceramic mug",
+    "inStock": true,
+    "description": "A sturdy ceramic mug for tea or coffee, safe in the microwave and the dishwasher.",
+    "features": [
+      "Holds 350 ml",
+      "Microwave and dishwasher safe",
+      "Comfortable wide handle"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "350 ml"
+      },
+      {
+        "label": "Material",
+        "value": "Ceramic"
+      },
+      {
+        "label": "Colour",
+        "value": "Green"
+      }
+    ]
+  },
+  {
+    "name": "Steel Water Bottle 1 L",
+    "category": "Home and Kitchen",
+    "brand": "Closmo Home",
+    "price": 1450,
+    "image": "images/bottle.svg",
+    "alt": "Blue steel water bottle",
+    "inStock": true,
+    "description": "A double-wall stainless-steel bottle that keeps water cold for up to 24 hours.",
+    "features": [
+      "Keeps drinks cold for 24 hours",
+      "Leak-proof lid",
+      "BPA-free"
+    ],
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "1 litre"
+      },
+      {
+        "label": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "label": "Colour",
+        "value": "Blue"
+      }
+    ]
+  },
+  {
+    "name": "Over-Ear Headphones",
+    "category": "Electronics",
+    "brand": "Closmo Audio",
+    "price": 6299,
+    "oldPrice": 7499,
+    "image": "images/headphones.svg",
+    "alt": "Purple over-ear headphones",
+    "inStock": true,
+    "description": "Comfortable wireless over-ear headphones with deep bass and up to 30 hours of playback.",
+    "features": [
+      "Up to 30 hours of battery",
+      "Soft cushioned ear cups",
+      "Foldable design"
+    ],
+    "specs": [
+      {
+        "label": "Connectivity",
+        "value": "Bluetooth 5.3"
+      },
+      {
+        "label": "Battery life",
+        "value": "Up to 30 hours"
+      },
+      {
+        "label": "Charging",
+        "value": "USB-C"
+      },
+      {
+        "label": "Colour",
+        "value": "Purple"
+      }
+    ],
+    "warranty": "1-year brand warranty"
+  },
+  {
+    "name": "Leather Wallet",
+    "category": "Fashion",
+    "brand": "Closmo Studio",
+    "price": 1999,
+    "image": "images/wallet.svg",
+    "alt": "Brown leather wallet",
+    "inStock": false,
+    "description": "A slim genuine-leather wallet with card slots and a note compartment.",
+    "features": [
+      "6 card slots",
+      "Genuine leather",
+      "Slim enough for a front pocket"
+    ],
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Genuine leather"
+      },
+      {
+        "label": "Card slots",
+        "value": "6"
+      },
+      {
+        "label": "Colour",
+        "value": "Brown"
+      }
+    ]
+  }
+]

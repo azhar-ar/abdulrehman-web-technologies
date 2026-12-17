@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Check | Lab 3</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="drill-nav" aria-label="Lab 3 drills">
+        <a href="stepper.html">1. Quantity stepper</a>
+        <a href="search.html">2. Live search</a>
+        <a href="email.html" aria-current="page">3. Email check</a>
+    </nav>
+
+    <main class="card">
+        <h1>Email check</h1>
+        <p class="lead">Type an email address. It is checked with a regular expression on every key press.</p>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="name@example.com" autocomplete="email" aria-describedby="feedback">
+        <!-- js/email.js writes a green check or a red error here -->
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+    </main>
+
+    <script src="js/email.js"></script>
+</body>
+</html>
