@@ -1,70 +1,220 @@
 /* =========================================================
-   Assignment 2 + 3 - Closmo
+   Closmo — "Executive" theme (Assignment 4)
    My own CSS on top of Bootstrap 5.3.3. Bootstrap does the grid,
-   navbar, cards and spacing; this file adds the brand look.
+   navbar, cards and spacing; this file gives the site its look.
    Loaded after Bootstrap, so equal-specificity rules here win.
+
+   The colours, fonts and shapes come from the design system of my
+   startup Evclave (evclave.com): oxblood #3d0003, a gold accent,
+   off-white surfaces, Schibsted Grotesk for headings and Hanken
+   Grotesk for text, square uppercase buttons.
    ========================================================= */
 
-/* Brand colours defined once, reused everywhere with var() */
+/* ---------- Fonts, stored in fonts/ (no CDN needed) ----------
+   One @font-face per weight. font-display: swap shows the text at once in a
+   fallback font, then swaps in the real font when it has loaded. */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-display: swap; src: url("fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 500; font-display: swap; src: url("fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-display: swap; src: url("fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 700; font-display: swap; src: url("fonts/hanken-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap; src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 700; font-display: swap; src: url("fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 900; font-display: swap; src: url("fonts/schibsted-grotesk-latin-900-normal.woff2") format("woff2"); }
+
+/* ---------- Design tokens: every colour is defined once and reused with var() ---------- */
 :root {
-    --brand: #c2185b;
-    --brand-dark: #8e0e41;
-    --accent: #ffc107;
-    --ink: #1f2933;
-    --footer-bg: #1b1f2a;
+    --oxblood: #3d0003;        /* brand colour: buttons, prices, top strip, footer */
+    --oxblood-2: #5d1010;      /* lighter oxblood: gradients and hover */
+    --accent: #924944;         /* small labels ("kickers") */
+    --gold: #d99a2b;           /* highlights: cart badge, discount, hero label */
+    --gold-soft: #f3dfb5;      /* light gold: "Pending" badge */
+    --text: #1a1c1b;           /* body text and headings */
+    --muted: #57545a;          /* secondary text */
+    --surface: #f6f6f4;        /* page background */
+    --paper: #f7f4ed;          /* warm off-white for hovers and notes */
+    --inset: #f7f7f5;          /* inside of empty states */
+    --line: #e7e6e3;           /* card borders */
+    --field-border: #c4c3bf;   /* form field borders */
+    --heading-font: "Schibsted Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+    --card-shadow: 0 1px 2px rgba(61, 0, 3, 0.04), 0 6px 24px rgba(61, 0, 3, 0.05);
+    --lift-shadow: 0 18px 40px -18px rgba(61, 0, 3, 0.28);
+    --panel-radius: 14px;      /* panels (forms, summary, orders) are rounded; pictures and tiles are square */
+
+    /* Bootstrap reads these variables, so its text, links, borders and colour utilities follow the theme */
+    --bs-body-font-family: "Hanken Grotesk", system-ui, sans-serif;
+    --bs-body-bg: var(--surface);
+    --bs-body-color: var(--text);
+    --bs-secondary-color: #6b6870;
+    --bs-border-color: var(--line);
+    --bs-link-color: var(--oxblood);
+    --bs-link-color-rgb: 61, 0, 3;
+    --bs-link-hover-color: var(--accent);
+    --bs-link-hover-color-rgb: 146, 73, 68;
+    --bs-danger-rgb: 186, 26, 26;
+    --bs-success-rgb: 31, 111, 67;
+    --bs-form-invalid-color: #ba1a1a;
+    --bs-form-invalid-border-color: #ba1a1a;
 }
 
 body {
-    background-color: #f6f7fb;
-    color: var(--ink);
+    background-color: var(--surface);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+}
+
+::selection {
+    background-color: var(--oxblood);
+    color: #ffffff;
+}
+
+/* A small uppercase, widely spaced label above a heading, e.g. "BROWSE" */
+.kicker {
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+}
+
+.kicker-gold {
+    color: var(--gold);
+}
+
+/* Big section headings: light weight, large size (Evclave's editorial look) */
+.section-title {
+    font-family: var(--heading-font);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+}
+
+.page-section {
+    padding-top: 72px;
+}
+
+@media (max-width: 767.98px) {
+    .page-section {
+        padding-top: 48px;
+    }
+}
+
+/* "SHOW ALL →" style links */
+.link-arrow {
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+}
+
+.link-arrow:hover {
+    color: var(--oxblood);
 }
 
 /* ---------- Header ---------- */
 .topbar {
-    background-color: var(--brand-dark);
-    color: #ffffff;
+    background-color: var(--oxblood);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+/* Phones: smaller and tighter, so the sentence stays on one line */
+@media (max-width: 575.98px) {
+    .topbar {
+        font-size: 0.58rem;
+        letter-spacing: 0.04em;
+    }
 }
 
 .brand-bar {
-    background-color: var(--brand);
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--line);
 }
 
+/* The wordmark: the bag mark plus "closmo" in the heavy heading font, lower case */
 .site-logo {
-    color: #ffffff;
-    font-size: 1.4rem;
-    font-weight: 700;
+    display: inline-flex;            /* puts the bag mark and the word side by side, centred */
+    align-items: center;
+    gap: 8px;
+    color: var(--oxblood);
+    font-family: var(--heading-font);
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
     text-decoration: none;
     white-space: nowrap;
 }
 
+/* The logo mark (images/logo.svg), drawn by me in SVG */
+.logo-mark {
+    width: 34px;
+    height: 34px;
+}
+
 .site-logo:hover {
-    color: #ffffff;
+    color: var(--oxblood-2);
+}
+
+/* The search box: a soft grey field joined to an oxblood button */
+.brand-bar .form-control {
+    border: 1px solid transparent;
+    border-radius: 8px 0 0 8px;
+    background-color: #f1f1ef;
+    padding: 0.65rem 1rem;
+}
+
+.brand-bar .form-control:focus {
+    background-color: #ffffff;
+    border-color: var(--oxblood);
 }
 
 .btn-search {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: var(--ink);
+    border: 0;
+    border-radius: 0 8px 8px 0;
+    padding: 0 1.2rem;
+    background-color: var(--oxblood);
+    color: #ffffff;
 }
 
-.btn-search:hover {
-    background-color: #e0a800;
+.btn-search:hover,
+.btn-search:focus-visible {
+    background-color: var(--oxblood-2);
+    color: #ffffff;
 }
 
 .cart-link {
-    color: #ffffff;
+    color: var(--text);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
 }
 
 .cart-link:hover {
-    color: #ffffff;
+    color: var(--oxblood);
 }
 
 .cart-link i {
     font-size: 1.4rem;
     vertical-align: middle;
+}
+
+/* The number of items in the cart: gold with oxblood text */
+#cart-count {
+    background-color: var(--gold) !important;   /* !important beats Bootstrap's bg-warning utility */
+    color: var(--oxblood) !important;
+    border-radius: 999px;
 }
 
 /* Category links under the header.
@@ -77,14 +227,27 @@ body {
 }
 
 .category-nav .nav-link {
-    padding: 12px 14px;
-    color: var(--ink);
-    font-weight: 500;
+    position: relative;
+    padding: 14px 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 .category-nav .nav-link:hover,
 .category-nav .nav-link.active {
-    color: var(--brand);
+    color: var(--oxblood);
+}
+
+/* The current page gets a short oxblood line under it */
+.category-nav .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--oxblood);
 }
 
 /* Tablets and up: there is room, so centre the links instead */
@@ -94,95 +257,356 @@ body {
     }
 }
 
-/* ---------- Hero ---------- */
-.hero {
-    padding: 40px 32px;
-    border-radius: 16px;
-    background: linear-gradient(120deg, var(--brand) 0%, #6a1b9a 100%);
+/* ---------- Buttons: square, uppercase, widely spaced ---------- */
+.btn-brand,
+.btn-light-sq,
+.btn-ghost {
+    border-radius: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Main button of the site: oxblood */
+.btn-brand {
+    border: 1px solid var(--oxblood);
+    background-color: var(--oxblood);
+    color: #ffffff;
+    padding: 0.8rem 1.4rem;
+}
+
+.btn-brand:hover,
+.btn-brand:focus-visible {
+    border-color: var(--oxblood-2);
+    background-color: var(--oxblood-2);
     color: #ffffff;
 }
 
-.hero-kicker {
-    font-weight: 600;
-    color: var(--accent);
+.btn-brand.btn-sm {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.7rem;
+}
+
+.btn-brand.btn-lg {
+    padding: 1rem 1.6rem;
+    font-size: 0.8rem;
+}
+
+/* Off-white button for dark backgrounds (hero) */
+.btn-light-sq {
+    border: 1px solid var(--surface);
+    background-color: var(--surface);
+    color: var(--oxblood);
+    padding: 1rem 1.8rem;
+}
+
+.btn-light-sq:hover,
+.btn-light-sq:focus-visible {
+    border-color: #ffffff;
+    background-color: #ffffff;
+    color: var(--oxblood);
+}
+
+.btn-light-sq i {
+    margin: 0 4px;
+}
+
+/* See-through button with a light outline (hero) */
+.btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    padding: 1rem 1.8rem;
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+/* Disabled "Out of stock" and the small quantity buttons */
+.btn-secondary,
+.btn-secondary:disabled {
+    border: 1px solid #e1e1dd;
+    border-radius: 0;
+    background-color: #ededea;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.14em;
+}
+
+/* In a product card it is the same size as Add to Cart */
+.product-card .btn-secondary {
+    padding: 0.65rem 0.8rem;
+}
+
+.btn-outline-secondary {
+    border-color: var(--line);
+    color: var(--text);
+    background-color: #ffffff;
+}
+
+.btn-outline-secondary:hover {
+    border-color: var(--line);
+    background-color: var(--paper);
+    color: var(--oxblood);
+}
+
+/* ---------- Hero: a full-width oxblood band ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 96px 0 120px;
+    color: #ffffff;
+    /* four layers, top one first: a pink glow, a white glow, a gold glow, then the oxblood gradient */
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255, 180, 171, 0.14) 0%, rgba(255, 180, 171, 0) 50%),
+        radial-gradient(circle at 18% 28%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 82% 75%, rgba(217, 154, 43, 0.22) 0%, rgba(217, 154, 43, 0) 45%),
+        linear-gradient(135deg, var(--oxblood) 0%, var(--oxblood-2) 60%, var(--oxblood) 100%);
 }
 
 .hero-title {
-    font-size: 2rem;
-    font-weight: 700;
+    font-family: var(--heading-font);
+    font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #ffffff;
     max-width: 640px;
 }
 
-.section-title {
-    font-size: 1.4rem;
+.hero-text {
+    max-width: 500px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* The "Deal of the week" card on the right of the hero */
+.hero-feature {
+    position: relative;
+    display: block;
+    max-width: 400px;
+    margin-left: auto;
+    background-color: #ffffff;
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease;
+}
+
+.hero-feature:hover {
+    transform: translateY(-6px);
+    color: var(--text);
+}
+
+.hero-feature img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;               /* crops the square picture to 4:3 without squashing it */
+}
+
+.hero-feature-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 10px;
+    background-color: var(--gold);
+    color: var(--oxblood);
+    font-size: 0.66rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.hero-feature-body {
+    display: block;
+    padding: 20px 24px 22px;
+}
+
+.hero-feature-body .kicker {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.hero-feature-name {
+    display: block;
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    line-height: 1.2;
     margin-bottom: 16px;
 }
 
-/* ---------- Category tiles ---------- */
+.hero-feature-link {
+    display: block;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--oxblood);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+@media (max-width: 767.98px) {
+    .hero {
+        padding: 56px 0 88px;
+    }
+}
+
+/* ---------- Four promises: one white band that overlaps the bottom of the hero ---------- */
+.perks {
+    position: relative;
+    margin-top: -48px;               /* pulls the band up over the hero */
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--card-shadow);
+}
+
+.perk {
+    height: 100%;
+    padding: 26px 24px;
+}
+
+.perk i {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--oxblood);
+    font-size: 1.5rem;
+}
+
+.perk h2 {
+    margin-bottom: 4px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+.perk p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* Lines between the promises. Phones and tablets: 2 per row, so a line after
+   the 1st and 3rd, and under the first two. Desktop: 4 in a row, a line after each but the last. */
+.perks .col:nth-child(odd) .perk {
+    border-right: 1px solid var(--line);
+}
+
+.perks .col:nth-child(-n + 2) .perk {
+    border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 992px) {
+    .perks .col .perk {
+        border-bottom: 0;
+    }
+
+    .perks .col:not(:last-child) .perk {
+        border-right: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .perks {
+        margin-top: -36px;
+    }
+
+    .perk {
+        padding: 20px 16px;
+    }
+}
+
+/* ---------- Category tiles: square, white, an oxblood line icon ---------- */
 .category-tile {
     display: block;
-    padding: 16px 8px;
-    border-radius: 12px;
+    padding: 28px 8px 22px;
     background-color: #ffffff;
-    border: 1px solid #e3e6ee;
-    color: var(--ink);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
     text-align: center;
     text-decoration: none;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .category-tile i {
     display: block;
-    font-size: 1.8rem;
-    color: var(--brand);
-}
-
-.category-tile span {
-    font-size: 0.9rem;
+    margin-bottom: 12px;
+    color: var(--oxblood);
+    font-size: 1.7rem;
 }
 
 .category-tile:hover {
-    border-color: var(--brand);
-    color: var(--brand);
+    transform: translateY(-2px);
+    border-color: var(--oxblood);
+    background-color: var(--paper);
+    color: var(--oxblood);
 }
 
-/* ---------- Product cards ---------- */
+/* ---------- Product cards: square edges, a thin border, a lift on hover ---------- */
 .product-card {
-    border: 1px solid #e3e6ee;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;                /* keeps the zoomed picture inside the card */
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .product-card:hover {
     transform: translateY(-4px);     /* lifts the card without moving its neighbours */
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+    border-color: #dcd3cf;
+    box-shadow: var(--lift-shadow);
 }
 
 .product-card .card-img-top {
     height: auto;
     aspect-ratio: 1 / 1;             /* square images keep every card the same height */
     object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.04);          /* a slow zoom of the picture */
+}
+
+.product-card .card-body {
+    padding: 18px 18px 20px;
 }
 
 .product-name {
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-family: var(--heading-font);
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.3;
     margin-bottom: 6px;
 }
 
 .product-name a {
-    color: inherit;
+    color: var(--text);
     text-decoration: none;
 }
 
 .product-name a:hover {
-    color: var(--brand);
+    color: var(--oxblood);
 }
 
 .price {
-    color: var(--brand);
+    color: var(--oxblood);
     font-weight: 700;
 }
 
@@ -198,30 +622,94 @@ body {
 }
 
 .old-price {
-    color: #8a94a6;
-    font-size: 0.85rem;
+    color: #8b888e;
+    font-size: 0.82rem;
     margin-left: 4px;
 }
 
-.btn-brand {
-    background-color: var(--brand);
-    border-color: var(--brand);
-    color: #ffffff;
+/* Bootstrap's red badges (the "-20%" on cards, "Save 20%") become gold labels */
+.bg-danger,
+.text-bg-danger {
+    background-color: var(--gold) !important;
+    color: var(--oxblood) !important;
 }
 
-.btn-brand:hover,
-.btn-brand:focus-visible {
-    background-color: var(--brand-dark);
-    border-color: var(--brand-dark);
-    color: #ffffff;
+.product-card .badge,
+.product-image-box .badge,
+.text-bg-danger {
+    z-index: 1;
+    border-radius: 0;
+    padding: 0.55em 0.75em;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.form-select {
+    border-color: var(--field-border);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: #9a999e;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--oxblood);
+    box-shadow: 0 0 0 0.25rem rgba(61, 0, 3, 0.12);
+}
+
+.form-label {
+    color: #2e2d31;
+    font-size: 0.88rem;
+}
+
+.qty-control .form-control {
+    text-align: center;
+    border-radius: 0;
+    padding: 0.25rem;
+}
+
+/* ---------- Breadcrumbs ---------- */
+.breadcrumb {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+.breadcrumb a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: var(--oxblood);
+}
+
+.breadcrumb-item.active {
+    color: var(--oxblood);
+}
+
+/* ---------- Page headings (product name, "Your Cart", "My Orders", "Log in") ---------- */
+.product-title {
+    font-family: var(--heading-font);
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
 }
 
 /* ---------- Product detail page ---------- */
 .product-image-box {
     position: relative;              /* anchors the absolutely positioned discount badge */
     overflow: hidden;
-    border: 1px solid #e3e6ee;
-    border-radius: 16px;
+    border: 1px solid var(--line);
     background-color: #ffffff;
 }
 
@@ -231,23 +719,28 @@ body {
     height: auto;
 }
 
-.product-title {
-    font-size: 2rem;
-    font-weight: 700;
-}
-
 .feature-list li {
     margin-bottom: 4px;
 }
 
+.feature-list li::marker {
+    color: var(--gold);
+}
+
 .delivery-info li {
-    padding: 10px 0;
-    border-top: 1px solid #e3e6ee;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
 }
 
 .delivery-info i {
-    color: var(--brand);
+    color: var(--oxblood);
     margin-right: 8px;
+}
+
+.spec-table {
+    --bs-table-striped-bg: rgba(61, 0, 3, 0.03);
+    background-color: #ffffff;
+    border: 1px solid var(--line);
 }
 
 .spec-table th {
@@ -255,21 +748,37 @@ body {
     font-weight: 600;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer: oxblood, like the top strip ---------- */
 .site-footer {
-    background-color: var(--footer-bg);
-    color: #c9cfdb;
+    background-color: var(--oxblood);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* The footer wordmark: the light version of the logo on oxblood */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-family: var(--heading-font);
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
 }
 
 .footer-heading {
-    font-size: 1rem;
+    color: var(--gold);
+    font-size: 0.72rem;
     font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    margin-bottom: 16px;
 }
 
 .site-footer a {
-    color: #c9cfdb;
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
 }
 
@@ -288,18 +797,53 @@ body {
 }
 
 .social-link {
-    display: inline-block;
-    font-size: 1.3rem;
-    margin-right: 12px;
+    display: inline-grid;
+    place-items: center;             /* centres the icon in the square */
+    width: 38px;
+    height: 38px;
+    margin-right: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 1rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-footer .social-link:hover {
+    border-color: var(--gold);
+    background-color: var(--gold);
+    color: var(--oxblood);
 }
 
 .footer-bottom {
-    border-top: 1px solid #2e3444;
-    color: #8a94a6;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Messages (Bootstrap alerts) in the theme's colours ---------- */
+.alert {
+    border-radius: 10px;
+}
+
+.alert-info {
+    --bs-alert-bg: var(--paper);
+    --bs-alert-color: var(--oxblood-2);
+    --bs-alert-border-color: #ece2cf;
+    --bs-alert-link-color: var(--oxblood);
+}
+
+.alert-success {
+    --bs-alert-bg: #eef5f0;
+    --bs-alert-color: #1f5136;
+    --bs-alert-border-color: #d3e6da;
+}
+
+.alert-danger {
+    --bs-alert-bg: #fff8f7;
+    --bs-alert-color: #ba1a1a;
+    --bs-alert-border-color: #ffdad6;
 }
 
 /* =========================================================
-   Assignment 3 additions: cart badge, Add to Cart feedback,
+   Assignment 3 parts: cart badge, Add to Cart feedback,
    cart page and checkout form
    ========================================================= */
 
@@ -315,8 +859,8 @@ body {
 /* Add to Cart button for a moment after a click: green with "Added ✓" */
 .btn-added,
 .btn-added:disabled {
-    background-color: #198754;
-    border-color: #198754;
+    border-color: #1f6f43;
+    background-color: #1f6f43;
     color: #ffffff;
     opacity: 1;
 }
@@ -329,16 +873,15 @@ body {
     padding: 16px;
     margin-bottom: 12px;
     background-color: #ffffff;
-    border: 1px solid #e3e6ee;
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
 }
 
 .cart-item img {
     display: block;
     width: 88px;
     height: 88px;
-    border-radius: 8px;
-    background-color: #f6f7fb;
+    background-color: var(--surface);
 }
 
 .cart-item-info {
@@ -351,35 +894,38 @@ body {
     flex-wrap: nowrap;
 }
 
-.qty-control .form-control {
-    text-align: center;
-}
-
 .line-total {
     font-weight: 700;
     white-space: nowrap;
 }
 
 .empty-cart {
-    padding: 40px 16px;
-    background-color: #ffffff;
-    border: 1px dashed #c9cfdb;
-    border-radius: 12px;
+    padding: 48px 16px;
+    background-color: var(--inset);
+    border: 1px solid #ecece9;
+    border-radius: var(--panel-radius);
 }
 
 .empty-cart i {
     display: block;
     font-size: 2.5rem;
-    color: var(--brand);
+    color: var(--oxblood);
     margin-bottom: 8px;
 }
 
 .summary-box,
 .checkout-box {
-    padding: 20px;
+    padding: 28px;
     background-color: #ffffff;
-    border: 1px solid #e3e6ee;
-    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--card-shadow);
+}
+
+.summary-box .section-title,
+.checkout-box .section-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
 }
 
 .summary-row {
@@ -389,9 +935,10 @@ body {
 }
 
 .summary-total {
-    padding-top: 12px;
-    border-top: 1px solid #e3e6ee;
-    font-size: 1.15rem;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-family: var(--heading-font);
+    font-size: 1.25rem;
     font-weight: 700;
 }
 
@@ -409,7 +956,7 @@ body {
 }
 
 /* =========================================================
-   Assignment 4 additions: account links in the header,
+   Assignment 4 parts: account links in the header,
    login / register box, My Orders
    ========================================================= */
 
@@ -418,19 +965,18 @@ body {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 1rem;
+    gap: 1.1rem;
 }
 
 .account-link {
-    color: #ffffff;
+    color: var(--text);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
 }
 
 .account-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
+    color: var(--oxblood);
 }
 
 .account-link i {
@@ -438,31 +984,67 @@ body {
     vertical-align: middle;
 }
 
-/* The Logout button looks like the links next to it */
+/* The Logout button: a small outlined label */
 .btn-logout {
     background: none;
-    border: 0;
-    padding: 0;
-    font-size: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
 }
 
-/* Login and register forms: a white box like the checkout box */
+.btn-logout:hover {
+    border-color: var(--oxblood);
+}
+
+/* Login and register forms: a white panel with a soft shadow */
 .auth-box {
     background: #ffffff;
-    border: 1px solid #e3e6ee;
-    border-radius: 12px;
-    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    padding: 40px 36px;
+    box-shadow: var(--card-shadow);
+}
+
+@media (max-width: 575.98px) {
+    .auth-box {
+        padding: 28px 20px;
+    }
 }
 
 /* One order on the My Orders page */
 .order-card {
     background: #ffffff;
-    border: 1px solid #e3e6ee;
-    border-radius: 12px;
-    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    padding: 22px 24px;
     margin-bottom: 1rem;
+    box-shadow: var(--card-shadow);
+}
+
+.order-card h2 {
+    font-family: var(--heading-font);
+    font-size: 1.15rem;
+    font-weight: 700;
 }
 
 .order-card li {
     padding: 0.2rem 0;
+}
+
+/* Order status labels: square, uppercase; "Pending" in light gold */
+.order-card .badge {
+    border-radius: 0;
+    padding: 0.55em 0.8em;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+.text-bg-warning {
+    background-color: var(--gold-soft) !important;
+    color: var(--oxblood) !important;
 }

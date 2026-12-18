@@ -7,7 +7,7 @@
     <meta name="description" content="Closmo: shop fashion, electronics and home essentials online with delivery across Pakistan.">
     <title>Closmo | Online Shopping in Pakistan</title>
     <!-- No site icon: this empty one stops the browser asking for /favicon.ico (a 404 in the console) -->
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 
     <!-- Bootstrap 5.3.3 CSS only (grid, navbar, cards, form styles). Bootstrap's own JS is not
          needed: every interactive part of this site is my own JavaScript in js/. -->
@@ -32,7 +32,7 @@
                 <div class="row align-items-center g-2">
                     <div class="col-6 col-md-3">
                         <a class="site-logo" href="index.html">
-                            <i class="bi bi-bag-heart-fill" aria-hidden="true"></i> Closmo
+                            <img class="logo-mark" src="images/logo.svg" alt="" width="34" height="34"> Closmo
                         </a>
                     </div>
 
@@ -82,39 +82,77 @@
         </nav>
     </header>
 
-    <main class="container py-4">
+    <main>
 
-        <!-- Hero banner and category tiles. js/home.js hides this block while showing
-             search or category results, so the results appear at the top. -->
+        <!-- Hero, feature row and category tiles. js/home.js hides this whole block while
+             showing search or category results, so the results appear at the top. -->
         <div id="home-intro">
-            <section class="hero mb-4">
-                <p class="hero-kicker mb-2">Autumn Sale &middot; up to 20% off</p>
-                <h1 class="hero-title">Shop everything, delivered across Pakistan</h1>
-                <p class="mb-4">Fashion, gadgets and home essentials at prices that make sense.</p>
-                <a class="btn btn-light fw-semibold" href="index.html?q=smartwatch">Shop the Smartwatch</a>
-            </section>
 
-            <!-- Categories: row-cols-3 = 3 tiles per row on phones, row-cols-md-6 = 6 per row from 768px -->
-            <section class="mb-5">
-                <h2 class="section-title">Shop by Category</h2>
-                <div class="row row-cols-3 row-cols-md-6 g-3">
-                    <div class="col"><a class="category-tile h-100" href="index.html?category=Fashion"><i class="bi bi-handbag" aria-hidden="true"></i><span>Fashion</span></a></div>
-                    <div class="col"><a class="category-tile h-100" href="index.html?category=Electronics"><i class="bi bi-laptop" aria-hidden="true"></i><span>Electronics</span></a></div>
-                    <div class="col"><a class="category-tile h-100" href="index.html?category=Home+and+Kitchen"><i class="bi bi-lamp" aria-hidden="true"></i><span>Home Decor</span></a></div>
-                    <div class="col"><a class="category-tile h-100" href="index.html?category=Home+and+Kitchen"><i class="bi bi-cup-hot" aria-hidden="true"></i><span>Kitchen</span></a></div>
-                    <div class="col"><a class="category-tile h-100" href="index.html?q=watch"><i class="bi bi-smartwatch" aria-hidden="true"></i><span>Watches</span></a></div>
-                    <div class="col"><a class="category-tile h-100" href="index.html?q=backpack"><i class="bi bi-backpack" aria-hidden="true"></i><span>Bags</span></a></div>
+            <!-- Hero: full width (no .container on the section itself), so the oxblood band
+                 runs edge to edge; the .container inside keeps the text lined up with the page. -->
+            <section class="hero">
+                <div class="container">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-7">
+                            <p class="kicker kicker-gold mb-3">Winter Sale &middot; up to 20% off</p>
+                            <h1 class="hero-title mb-4">Everything you need, delivered across Pakistan.</h1>
+                            <p class="hero-text mb-5">Fashion, gadgets and home essentials from trusted brands. Order in a minute, pay cash on delivery.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a class="btn btn-light-sq" href="#products"><i class="bi bi-bag" aria-hidden="true"></i> Shop now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                                <a class="btn btn-ghost" href="index.html?category=Deals">View deals</a>
+                            </div>
+                        </div>
+                        <!-- A "featured" card on the right, only from 992px up (d-none d-lg-block) -->
+                        <div class="col-lg-5 d-none d-lg-block">
+                            <a class="hero-feature" href="index.html?q=smartwatch">
+                                <span class="hero-feature-tag">Deal of the week</span>
+                                <img src="images/smartwatch.svg" alt="" width="400" height="400">
+                                <span class="hero-feature-body">
+                                    <span class="kicker">Electronics</span>
+                                    <span class="hero-feature-name">Classic Smartwatch</span>
+                                    <span class="hero-feature-link">View deal <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
+
+            <div class="container">
+                <!-- Four promises in one white band. row-cols-2 = 2 per row on phones, row-cols-lg-4 = 4 from 992px -->
+                <section class="perks" aria-label="Why shop with Closmo">
+                    <div class="row row-cols-2 row-cols-lg-4 g-0">
+                        <div class="col"><div class="perk"><i class="bi bi-truck" aria-hidden="true"></i><h2>Fast delivery</h2><p>2 to 4 days, free over Rs. 2,000</p></div></div>
+                        <div class="col"><div class="perk"><i class="bi bi-shield-lock" aria-hidden="true"></i><h2>Secure login</h2><p>Hashed passwords and JWT</p></div></div>
+                        <div class="col"><div class="perk"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><h2>Easy returns</h2><p>7 days, no questions asked</p></div></div>
+                        <div class="col"><div class="perk"><i class="bi bi-cash-coin" aria-hidden="true"></i><h2>Cash on delivery</h2><p>Pay when it reaches your door</p></div></div>
+                    </div>
+                </section>
+
+                <!-- Categories: row-cols-3 = 3 tiles per row on phones, row-cols-md-6 = 6 per row from 768px -->
+                <section class="page-section">
+                    <p class="kicker">Browse</p>
+                    <h2 class="section-title">Shop by category</h2>
+                    <div class="row row-cols-3 row-cols-md-6 g-3">
+                        <div class="col"><a class="category-tile h-100" href="index.html?category=Fashion"><i class="bi bi-handbag" aria-hidden="true"></i><span>Fashion</span></a></div>
+                        <div class="col"><a class="category-tile h-100" href="index.html?category=Electronics"><i class="bi bi-laptop" aria-hidden="true"></i><span>Electronics</span></a></div>
+                        <div class="col"><a class="category-tile h-100" href="index.html?category=Home+and+Kitchen"><i class="bi bi-lamp" aria-hidden="true"></i><span>Home Decor</span></a></div>
+                        <div class="col"><a class="category-tile h-100" href="index.html?category=Home+and+Kitchen"><i class="bi bi-cup-hot" aria-hidden="true"></i><span>Kitchen</span></a></div>
+                        <div class="col"><a class="category-tile h-100" href="index.html?q=watch"><i class="bi bi-smartwatch" aria-hidden="true"></i><span>Watches</span></a></div>
+                        <div class="col"><a class="category-tile h-100" href="index.html?q=backpack"><i class="bi bi-backpack" aria-hidden="true"></i><span>Bags</span></a></div>
+                    </div>
+                </section>
+            </div>
         </div>
 
         <!-- Product grid. The cards are NOT written here: js/home.js gets the products from
              the API (GET /api/products) and builds one card per product into #product-grid.
              Each card is a col-6 col-md-4 col-lg-3 column = 2 / 3 / 4 cards per row. -->
-        <section id="products">
+        <section class="container page-section" id="products">
+            <p class="kicker">Our collection</p>
             <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
                 <h2 class="section-title" id="products-heading">Featured Products</h2>
-                <a class="small" href="index.html" id="show-all" hidden>Show all products</a>
+                <a class="link-arrow" href="index.html" id="show-all" hidden>Show all products <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
             <p class="text-muted small" id="products-status" role="status">Loading products&hellip;</p>
             <div class="row g-3 g-md-4" id="product-grid"></div>
@@ -129,7 +167,7 @@
                  side (6 + 6); desktop = 4 + 2 + 3 + 3 = 12 on one row. -->
             <div class="row g-4">
                 <section class="col-12 col-md-4">
-                    <h2 class="footer-heading">Closmo</h2>
+                    <h2 class="footer-logo"><img src="images/logo-light.svg" alt="" width="30" height="30"> Closmo</h2>
                     <p class="small mb-3">Clothing, electronics and home goods from trusted sellers, delivered to your door anywhere in Pakistan.</p>
                     <a class="social-link" href="https://www.facebook.com/" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
                     <a class="social-link" href="https://www.instagram.com/" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>

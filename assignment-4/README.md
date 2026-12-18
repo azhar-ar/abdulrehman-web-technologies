@@ -46,7 +46,9 @@ assignment-4/
 └── frontend/               the Assignment 3 site, updated
     ├── index.html, product.html, cart.html
     ├── login.html, register.html, orders.html   (new)
-    ├── styles.css, images/
+    ├── styles.css          the new "Executive" look (see below)
+    ├── fonts/              Schibsted Grotesk + Hanken Grotesk (SIL Open Font License)
+    ├── images/
     └── js/  api.js (new), products.js, cart.js, home.js, product-page.js,
              cart-page.js, checkout.js, auth-page.js (new), orders-page.js (new)
 ```
@@ -93,6 +95,17 @@ Every answer is JSON. A body that isn't valid JSON gets **400**; an unexpected s
 - The header shows **Login**, or your name (a link to **My Orders**) and **Logout**.
 
 **Login and register pages.** `login.html` and `register.html` share `js/auth-page.js`. It checks the fields in the browser first, then calls the API and shows the server's message (e.g. 401, 409) on the page.
+
+**New look.** For this assignment I also redesigned the site with an "Executive" theme. It is built from the design system of my startup Evclave (evclave.com):
+
+- oxblood (`#3d0003`) for the brand, buttons, prices, top strip and footer, a gold accent (`#d99a2b`) and off-white surfaces (`#f6f6f4`)
+- Schibsted Grotesk for headings and Hanken Grotesk for text, stored in `frontend/fonts/` and loaded with `@font-face`, so no CDN is needed
+- every colour is a CSS variable in `:root`; Bootstrap's own variables (`--bs-body-bg`, `--bs-link-color`, `--bs-danger-rgb`, ...) point to them, so Bootstrap's parts follow the theme too
+- a Closmo logo I drew in SVG: an oxblood shopping bag with a gold handle and a "c" cut into it (`frontend/images/logo.svg`, and `logo-light.svg` for the dark footer). It is also the browser tab icon
+- square, uppercase buttons; square product cards and tiles; rounded panels (forms, cart summary, orders) with a soft shadow
+- a full-width hero with a "Deal of the week" card, and a row of four promises that overlaps the hero
+
+The JavaScript is unchanged. In the HTML, the home page's hero and section headings changed, and every page got the new logo.
 
 ## Testing
 

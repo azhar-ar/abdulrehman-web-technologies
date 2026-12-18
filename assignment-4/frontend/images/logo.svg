@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Closmo logo: a shopping bag (oxblood) with a gold handle and a "c" cut into it -->
+  <path d="M22 23V18a10 10 0 0 1 20 0v5" fill="none" stroke="#d99a2b" stroke-width="5"/>
+  <path d="M12 22h40l3 36H9z" fill="#3d0003" stroke="#3d0003" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38.4 33.6a9 9 0 1 0 0 12.8" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+</svg>
