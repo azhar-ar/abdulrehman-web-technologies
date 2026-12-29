@@ -33,9 +33,10 @@
 
                     <div class="col-6 col-md-3 order-md-last">
                         <div class="header-actions">
-                            <a class="cart-link" href="/cart">
+                            <!-- cartCount comes from res.locals (middleware/setLocals.js) -->
+                            <a class="cart-link" href="/cart" aria-label="Cart, <%= cartCount %> items">
                                 <i class="bi bi-cart3" aria-hidden="true"></i> Cart
-                                <span class="badge bg-warning text-dark" id="cart-count">0</span>
+                                <span class="badge bg-warning text-dark" id="cart-count"><%= cartCount %></span>
                             </a>
                         </div>
                     </div>
@@ -70,7 +71,7 @@
         </nav>
     </header>
 
-    <!-- Flash messages (res.locals.flash, set in app.js). <%= %> escapes them, so they can't run as HTML. -->
+    <!-- Flash messages (res.locals.flash from setLocals.js). <%= %> escapes them, so they can't run as HTML. -->
     <% if (flash.success.length > 0 || flash.error.length > 0) { %>
     <div class="container pt-3">
         <% flash.success.forEach((message) => { %>

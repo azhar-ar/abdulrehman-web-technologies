@@ -8,6 +8,8 @@ const session = require("express-session");
 const flash = require("connect-flash");
 
 const connectDB = require("./config/db");
+const requestLogger = require("./middleware/requestLogger");
+const setLocals = require("./middleware/setLocals");
 const { notFound, errorHandler } = require("./middleware/errors");
 const productRoutes = require("./routes/products");
 const { Q, T } = require("./config/shop");
@@ -32,10 +34,11 @@ app.locals.maxQty = Q;           // the quantity limit, for the product page
 app.locals.freeShippingFrom = T; // for the "Free delivery" line in the header
 
 // ---------- middleware, in the order every request goes through them ----------
-app.use(express.static(path.join(__dirname, "public"))); // 1. CSS and images from public/
-app.use(express.urlencoded({ extended: false }));        // 2. form fields -> req.body
+app.use(requestLogger);                                  // 1. log every request (Task 7)
+app.use(express.static(path.join(__dirname, "public"))); // 2. CSS and images from public/
+app.use(express.urlencoded({ extended: false }));        // 3. form fields -> req.body
 
-app.use(                                                 // 3. the session (Task 4)
+app.use(                                                 // 4. the session (Task 4)
   session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -47,13 +50,8 @@ app.use(                                                 // 3. the session (Task
     },
   })
 );
-app.use(flash());                                        // 4. req.flash() for one-time messages
-
-// 5. the flash messages for the header (read once, then deleted from the session)
-app.use((req, res, next) => {
-  res.locals.flash = { success: req.flash("success"), error: req.flash("error") };
-  next();
-});
+app.use(flash());                                        // 5. req.flash() for one-time messages
+app.use(setLocals);                                      // 6. cartCount + flash for the header (Task 7)
 
 // ---------- routes ----------
 app.use("/", productRoutes);  // GET /  and  GET /products/:id
