@@ -44,18 +44,19 @@
                 <p><%= product.description %></p>
 
                 <% if (product.stock > 0) { %>
-                <!-- Quantity + Add to Cart: not functional yet (the cart comes in Task 4) -->
-                <div class="row g-2 align-items-end mt-3">
+                <!-- POST /cart/add/:id with the quantity. The server checks the limits again. -->
+                <form action="/cart/add/<%= product._id %>" method="post" class="row g-2 align-items-end mt-3">
                     <div class="col-4 col-sm-3">
                         <label for="qty" class="form-label small fw-semibold">Quantity</label>
-                        <input type="number" class="form-control" id="qty" name="qty" min="1" max="10" value="1">
+                        <input type="number" class="form-control" id="qty" name="qty" min="1" max="<%= Math.min(maxQty, product.stock) %>" value="1" required>
                     </div>
                     <div class="col-8 col-sm-9">
-                        <button type="button" class="btn btn-brand btn-lg w-100">
+                        <button type="submit" class="btn btn-brand btn-lg w-100">
                             <i class="bi bi-cart-plus" aria-hidden="true"></i> Add to Cart
                         </button>
                     </div>
-                </div>
+                </form>
+                <p class="text-muted small mt-2 mb-0">Up to <%= Math.min(maxQty, product.stock) %> per order.</p>
                 <% } else { %>
                 <button type="button" class="btn btn-secondary btn-lg w-100 mt-3" disabled>Out of stock</button>
                 <% } %>

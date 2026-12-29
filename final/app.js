@@ -1,13 +1,22 @@
-// Closmo lab final: my Assignment 2 shop served by Express, with products in MongoDB.
-require("dotenv").config({ quiet: true }); // reads .env into process.env
+// Closmo lab final: my Assignment 2 shop served by Express, with products in MongoDB
+// and a shopping cart in the server-side session.
+require("dotenv").config({ quiet: true }); // reads .env into process.env (first, before anything uses it)
 
 const path = require("path");
 const express = require("express");
+const session = require("express-session");
+const flash = require("connect-flash");
 
 const connectDB = require("./config/db");
 const { notFound, errorHandler } = require("./middleware/errors");
 const productRoutes = require("./routes/products");
 const { Q, T } = require("./config/shop");
+const cartRoutes = require("./routes/cart");
+
+if (!process.env.SESSION_SECRET) {
+  console.error("SESSION_SECRET is missing. Copy .env.example to .env and fill it in.");
+  process.exit(1);
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,13 +31,35 @@ app.locals.formatPrice = (amount) =>
 app.locals.maxQty = Q;           // the quantity limit, for the product page
 app.locals.freeShippingFrom = T; // for the "Free delivery" line in the header
 
-// CSS and images from public/
-app.use(express.static(path.join(__dirname, "public")));
+// ---------- middleware, in the order every request goes through them ----------
+app.use(express.static(path.join(__dirname, "public"))); // 1. CSS and images from public/
+app.use(express.urlencoded({ extended: false }));        // 2. form fields -> req.body
 
-// routes
-app.use("/", productRoutes); // GET /  and  GET /products/:id
+app.use(                                                 // 3. the session (Task 4)
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,          // JavaScript in the page cannot read the cookie
+      sameSite: "lax",         // not sent with forms posted from other websites
+      maxAge: 60 * 60 * 1000,  // one hour, in milliseconds
+    },
+  })
+);
+app.use(flash());                                        // 4. req.flash() for one-time messages
 
-// last: unknown URLs, then errors
+// 5. the flash messages for the header (read once, then deleted from the session)
+app.use((req, res, next) => {
+  res.locals.flash = { success: req.flash("success"), error: req.flash("error") };
+  next();
+});
+
+// ---------- routes ----------
+app.use("/", productRoutes);  // GET /  and  GET /products/:id
+app.use("/cart", cartRoutes); // GET /cart and the POST /cart/... forms
+
+// ---------- last: unknown URLs, then errors ----------
 app.use(notFound);
 app.use(errorHandler);
 

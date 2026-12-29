@@ -97,8 +97,10 @@
                                 <% if (product.oldPrice) { %><del class="old-price"><%= formatPrice(product.oldPrice) %></del><% } %>
                             </p>
                             <% if (product.stock > 0) { %>
-                            <!-- Not functional yet: the cart comes in Task 4 -->
-                            <button type="button" class="btn btn-brand btn-sm mt-auto">Add to Cart</button>
+                            <!-- Add to Cart is a small form: POST /cart/add/:id (no qty sent = 1) -->
+                            <form action="/cart/add/<%= product._id %>" method="post" class="mt-auto">
+                                <button type="submit" class="btn btn-brand btn-sm w-100">Add to Cart</button>
+                            </form>
                             <% } else { %>
                             <button type="button" class="btn btn-secondary btn-sm mt-auto" disabled>Out of stock</button>
                             <% } %>

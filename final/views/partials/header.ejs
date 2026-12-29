@@ -69,3 +69,15 @@
             </div>
         </nav>
     </header>
+
+    <!-- Flash messages (res.locals.flash, set in app.js). <%= %> escapes them, so they can't run as HTML. -->
+    <% if (flash.success.length > 0 || flash.error.length > 0) { %>
+    <div class="container pt-3">
+        <% flash.success.forEach((message) => { %>
+        <div class="alert alert-success flash-message mb-2" role="status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> <%= message %></div>
+        <% }) %>
+        <% flash.error.forEach((message) => { %>
+        <div class="alert alert-danger flash-message mb-2" role="alert"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> <%= message %></div>
+        <% }) %>
+    </div>
+    <% } %>
