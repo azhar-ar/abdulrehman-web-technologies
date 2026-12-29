@@ -1,0 +1,59 @@
+<%- include("partials/header") %>
+
+    <main class="container py-4">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/?category=Electronics">Electronics</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Classic Smartwatch</li>
+            </ol>
+        </nav>
+
+        <!-- Two columns: col-12 = stacked on phones, col-md-6 = side by side from 768px -->
+        <div class="row g-4 g-lg-5">
+
+            <div class="col-12 col-md-6">
+                <div class="product-image-box">
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 fs-6">-20%</span>
+                    <img src="/images/smartwatch.svg" class="img-fluid" alt="Classic Smartwatch" width="600" height="600">
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <p class="kicker mb-2">Category: Electronics</p>
+                <h1 class="product-title">Classic Smartwatch</h1>
+
+                <p class="mb-2">
+                    <span class="price price-lg">Rs. 7,999</span>
+                    <del class="old-price">Rs. 9,999</del>
+                    <span class="badge text-bg-danger align-middle">Save 20%</span>
+                </p>
+                <p class="text-success fw-semibold small"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> In stock <span class="text-muted fw-normal">(12 available)</span></p>
+
+                <h2 class="h6 mt-4">Description</h2>
+                <p>A lightweight smartwatch with a bright 1.4-inch screen, heart-rate tracking and up to seven days of battery life.</p>
+                <!-- Quantity + Add to Cart: not functional yet (the cart comes in Task 4) -->
+                <div class="row g-2 align-items-end mt-3">
+                    <div class="col-4 col-sm-3">
+                        <label for="qty" class="form-label small fw-semibold">Quantity</label>
+                        <input type="number" class="form-control" id="qty" name="qty" min="1" max="10" value="1">
+                    </div>
+                    <div class="col-8 col-sm-9">
+                        <button type="button" class="btn btn-brand btn-lg w-100">
+                            <i class="bi bi-cart-plus" aria-hidden="true"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <ul class="list-unstyled delivery-info small mt-4 mb-0">
+                    <li><i class="bi bi-truck" aria-hidden="true"></i> Delivery in 2 to 4 working days across Pakistan</li>
+                    <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i> 7-day easy returns</li>
+                    <li><i class="bi bi-shield-check" aria-hidden="true"></i> 1-year brand warranty</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+<%- include("partials/footer") %>
