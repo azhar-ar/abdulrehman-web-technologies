@@ -4,6 +4,7 @@
 
         <!-- Hero, feature row and category tiles: hidden while showing category or search results,
              so the results appear at the top -->
+        <% if (!filtered) { %>
         <div id="home-intro">
 
             <!-- Hero: full width (no .container on the section itself), so the oxblood band
@@ -40,7 +41,7 @@
                 <!-- Four promises in one white band. row-cols-2 = 2 per row on phones, row-cols-lg-4 = 4 from 992px -->
                 <section class="perks" aria-label="Why shop with Closmo">
                     <div class="row row-cols-2 row-cols-lg-4 g-0">
-                        <div class="col"><div class="perk"><i class="bi bi-truck" aria-hidden="true"></i><h2>Fast delivery</h2><p>2 to 4 days, free over Rs. 2,000</p></div></div>
+                        <div class="col"><div class="perk"><i class="bi bi-truck" aria-hidden="true"></i><h2>Fast delivery</h2><p>2 to 4 days, free over <%= formatPrice(freeShippingFrom) %></p></div></div>
                         <div class="col"><div class="perk"><i class="bi bi-shield-lock" aria-hidden="true"></i><h2>Safe cart</h2><p>Kept on our server, not your browser</p></div></div>
                         <div class="col"><div class="perk"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><h2>Easy returns</h2><p>7 days, no questions asked</p></div></div>
                         <div class="col"><div class="perk"><i class="bi bi-cash-coin" aria-hidden="true"></i><h2>Cash on delivery</h2><p>Pay when it reaches your door</p></div></div>
@@ -62,12 +63,51 @@
                 </section>
             </div>
         </div>
+        <% } %>
 
-        <!-- Product grid: the cards come from MongoDB in Task 3 -->
+        <!-- Product grid. The cards come from the database (routes/products.js -> Product.find())
+             and are built by the loop below. col-6 / col-md-4 / col-lg-3 = 2 / 3 / 4 cards per row. -->
         <section class="container page-section" id="products">
             <p class="kicker">Our collection</p>
-            <h2 class="section-title">Featured Products</h2>
-            <p class="empty-state">Products are loaded from the database in Task 3.</p>
+            <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                <h2 class="section-title"><%= heading %></h2>
+                <% if (filtered) { %>
+                <a class="link-arrow" href="/">Show all products <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <% } %>
+            </div>
+
+            <% if (products.length === 0) { %>
+            <p class="empty-state"><%= filtered ? "No products match your search." : "No products available" %></p>
+            <% } else { %>
+            <p class="text-muted small"><%= products.length %> product<%= products.length === 1 ? "" : "s" %></p>
+            <div class="row g-3 g-md-4">
+                <% products.forEach((product) => { %>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <article class="card h-100 product-card">
+                        <% if (product.oldPrice) { %>
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-2">-<%= Math.round((1 - product.price / product.oldPrice) * 100) %>%</span>
+                        <% } %>
+                        <a href="/products/<%= product._id %>">
+                            <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>" width="400" height="400">
+                        </a>
+                        <div class="card-body d-flex flex-column">
+                            <h3 class="product-name"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
+                            <p class="mb-3">
+                                <span class="price"><%= formatPrice(product.price) %></span>
+                                <% if (product.oldPrice) { %><del class="old-price"><%= formatPrice(product.oldPrice) %></del><% } %>
+                            </p>
+                            <% if (product.stock > 0) { %>
+                            <!-- Not functional yet: the cart comes in Task 4 -->
+                            <button type="button" class="btn btn-brand btn-sm mt-auto">Add to Cart</button>
+                            <% } else { %>
+                            <button type="button" class="btn btn-secondary btn-sm mt-auto" disabled>Out of stock</button>
+                            <% } %>
+                        </div>
+                    </article>
+                </div>
+                <% }) %>
+            </div>
+            <% } %>
         </section>
 
     </main>

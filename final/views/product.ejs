@@ -5,8 +5,8 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="/">Home</a></li>
-                <li class="breadcrumb-item"><a href="/?category=Electronics">Electronics</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Classic Smartwatch</li>
+                <li class="breadcrumb-item"><a href="/?category=<%= encodeURIComponent(product.category) %>"><%= product.category %></a></li>
+                <li class="breadcrumb-item active" aria-current="page"><%= product.name %></li>
             </ol>
         </nav>
 
@@ -15,24 +15,35 @@
 
             <div class="col-12 col-md-6">
                 <div class="product-image-box">
-                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 fs-6">-20%</span>
-                    <img src="/images/smartwatch.svg" class="img-fluid" alt="Classic Smartwatch" width="600" height="600">
+                    <% if (product.oldPrice) { %>
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 fs-6">-<%= Math.round((1 - product.price / product.oldPrice) * 100) %>%</span>
+                    <% } %>
+                    <img src="<%= product.image %>" class="img-fluid" alt="<%= product.name %>" width="600" height="600">
                 </div>
             </div>
 
             <div class="col-12 col-md-6">
-                <p class="kicker mb-2">Category: Electronics</p>
-                <h1 class="product-title">Classic Smartwatch</h1>
+                <p class="kicker mb-2">Category: <%= product.category %></p>
+                <h1 class="product-title"><%= product.name %></h1>
 
                 <p class="mb-2">
-                    <span class="price price-lg">Rs. 7,999</span>
-                    <del class="old-price">Rs. 9,999</del>
-                    <span class="badge text-bg-danger align-middle">Save 20%</span>
+                    <span class="price price-lg"><%= formatPrice(product.price) %></span>
+                    <% if (product.oldPrice) { %>
+                    <del class="old-price"><%= formatPrice(product.oldPrice) %></del>
+                    <span class="badge text-bg-danger align-middle">Save <%= Math.round((1 - product.price / product.oldPrice) * 100) %>%</span>
+                    <% } %>
                 </p>
-                <p class="text-success fw-semibold small"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> In stock <span class="text-muted fw-normal">(12 available)</span></p>
+
+                <% if (product.stock > 0) { %>
+                <p class="text-success fw-semibold small"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> In stock <span class="text-muted fw-normal">(<%= product.stock %> available)</span></p>
+                <% } else { %>
+                <p class="text-danger fw-semibold small"><i class="bi bi-x-circle-fill" aria-hidden="true"></i> Out of stock</p>
+                <% } %>
 
                 <h2 class="h6 mt-4">Description</h2>
-                <p>A lightweight smartwatch with a bright 1.4-inch screen, heart-rate tracking and up to seven days of battery life.</p>
+                <p><%= product.description %></p>
+
+                <% if (product.stock > 0) { %>
                 <!-- Quantity + Add to Cart: not functional yet (the cart comes in Task 4) -->
                 <div class="row g-2 align-items-end mt-3">
                     <div class="col-4 col-sm-3">
@@ -45,6 +56,9 @@
                         </button>
                     </div>
                 </div>
+                <% } else { %>
+                <button type="button" class="btn btn-secondary btn-lg w-100 mt-3" disabled>Out of stock</button>
+                <% } %>
 
                 <ul class="list-unstyled delivery-info small mt-4 mb-0">
                     <li><i class="bi bi-truck" aria-hidden="true"></i> Delivery in 2 to 4 working days across Pakistan</li>

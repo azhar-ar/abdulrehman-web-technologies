@@ -1048,3 +1048,43 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--gold-soft) !important;
     color: var(--oxblood) !important;
 }
+
+/* =========================================================
+   Lab final additions: flash messages, empty states,
+   cart quantity box and error pages (same theme as above)
+   ========================================================= */
+.flash-message {
+    border-radius: 10px;
+}
+
+.empty-state {
+    padding: 40px 16px;
+    background-color: var(--inset);
+    border: 1px solid #ecece9;
+    border-radius: var(--panel-radius);
+    text-align: center;
+    font-weight: 600;
+}
+
+.qty-input {
+    width: 80px;
+}
+
+.error-box {
+    max-width: 560px;
+    margin: 24px auto;
+    padding: 48px 24px;
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+}
+
+.error-code {
+    font-family: var(--heading-font);
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--oxblood);
+}

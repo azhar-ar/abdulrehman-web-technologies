@@ -17,7 +17,7 @@
 
     <!-- ================= SHARED HEADER (views/partials/header.ejs, included by every page) ================= -->
     <header>
-        <p class="topbar small text-center mb-0 py-1">Free delivery across Pakistan on orders over Rs. 2,000</p>
+        <p class="topbar small text-center mb-0 py-1">Free delivery across Pakistan on orders over <%= formatPrice(freeShippingFrom) %></p>
 
         <div class="brand-bar">
             <div class="container py-3">
