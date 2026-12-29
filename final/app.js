@@ -1,9 +1,10 @@
-// Closmo lab final: my Assignment 2 shop served by Express and EJS.
+// Closmo lab final: my Assignment 2 shop served by Express, with products in MongoDB.
 require("dotenv").config({ quiet: true }); // reads .env into process.env
 
 const path = require("path");
 const express = require("express");
 
+const connectDB = require("./config/db");
 const productRoutes = require("./routes/products");
 
 const app = express();
@@ -19,4 +20,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // routes
 app.use("/", productRoutes); // GET /  and  GET /products/:id
 
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+// Start listening only once the database is connected
+connectDB().then(() => {
+  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+});
