@@ -1,0 +1,61 @@
+<%- include("partials/header") %>
+
+    <main class="container py-4">
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Cart</li>
+            </ol>
+        </nav>
+
+        <h1 class="product-title mb-4">Your Cart</h1>
+
+        <% if (items.length === 0) { %>
+        <div class="empty-cart text-center">
+            <i class="bi bi-cart-x" aria-hidden="true"></i>
+            <p class="fw-semibold mb-3">Your cart is empty</p>
+            <a class="btn btn-brand" href="/">Continue shopping</a>
+        </div>
+        <% } else { %>
+        <div class="row g-4">
+
+            <!-- The items: one row each, loaded from the database with ONE $in query -->
+            <div class="col-12 col-lg-8">
+                <% items.forEach((item) => { %>
+                <div class="cart-item">
+                    <a href="/products/<%= item.product._id %>"><img src="<%= item.product.image %>" alt="<%= item.product.name %>" width="96" height="96"></a>
+                    <div class="cart-item-info">
+                        <h2 class="product-name mb-1"><a href="/products/<%= item.product._id %>"><%= item.product.name %></a></h2>
+                        <p class="small text-muted mb-2"><%= formatPrice(item.product.price) %> each</p>
+
+                        <p class="small mb-0">Quantity: <strong><%= item.qty %></strong></p>
+                    </div>
+                    <p class="line-total mb-0"><%= formatPrice(item.lineTotal) %></p>
+                </div>
+                <% }) %>
+
+            </div>
+
+            <!-- Totals: calculated on the server (routes/cart.js) -->
+            <div class="col-12 col-lg-4">
+                <div class="summary-box">
+                    <h2 class="section-title">Order Summary</h2>
+                    <div class="summary-row"><span>Subtotal</span><span><%= formatPrice(subtotal) %></span></div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span><%= freeShipping ? "Free" : formatPrice(shipping) %></span>
+                    </div>
+                    <% if (!freeShipping) { %>
+                    <p class="small text-muted mb-2">Add <%= formatPrice(amountForFree) %> more for free shipping</p>
+                    <% } %>
+                    <div class="summary-row summary-total"><span>Total</span><span><%= formatPrice(total) %></span></div>
+                    <a class="btn btn-light border w-100 mt-3" href="/">Continue shopping</a>
+                </div>
+            </div>
+        </div>
+        <% } %>
+
+    </main>
+
+<%- include("partials/footer") %>

@@ -3,7 +3,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
-const { Q } = require("../config/shop");
+const { Q, T, SHIPPING_FEE } = require("../config/shop");
 
 const router = express.Router();
 
@@ -74,6 +74,40 @@ router.post("/add/:id", async (req, res) => {
 
   req.flash("success", `${product.name} added to cart`);
   res.redirect(backTo(req)); // post/redirect/get: a page refresh won't add it again
+});
+
+// ---------- Task 5: cart page ----------
+
+// GET /cart
+router.get("/", async (req, res) => {
+  const cart = getCart(req);
+
+  // ONE query for all the products in the cart
+  const ids = cart.map((item) => item.productId);
+  const products = await Product.find({ _id: { $in: ids } });
+
+  // one row per cart entry: the product, the quantity and the line total
+  const items = cart.map((item) => {
+    const product = products.find((p) => p.id === item.productId);
+    return { product, qty: item.qty, lineTotal: product.price * item.qty };
+  });
+
+  // all totals are calculated here on the server, with array methods
+  const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+  const freeShipping = subtotal >= T;
+  const shipping = freeShipping ? 0 : SHIPPING_FEE;
+  const total = subtotal + shipping;
+  const amountForFree = T - subtotal; // only shown while it is above 0
+
+  res.render("cart", {
+    title: "Your Cart | Closmo",
+    items,
+    subtotal,
+    freeShipping,
+    shipping,
+    total,
+    amountForFree,
+  });
 });
 
 module.exports = router;
